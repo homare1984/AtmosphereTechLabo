@@ -2,9 +2,11 @@
 
 import { Fragment, useEffect, useRef } from "react";
 
+const CJK = /[぀-ヿ㐀-鿿-鿿豈-﫿]/;
+
 /**
- * Masked per-character slide-up reveal, triggered when scrolled into view.
- * Words are kept as unbreakable units so wrapping stays natural.
+ * Masked per-character slide-up reveal, triggered when scrolled into
+ * view. Latin words stay unbreakable; CJK text wraps per character.
  */
 export function CharReveal({
   text,
@@ -39,20 +41,24 @@ export function CharReveal({
     return () => io.disconnect();
   }, [text]);
 
-  let idx = 0;
   const words = text.split(" ");
+  const starts = words.map((_, i) =>
+    words.slice(0, i).reduce((acc, w) => acc + w.length + 1, 0),
+  );
 
   return (
     <span ref={ref} className={`char-reveal ${className}`}>
       <span aria-hidden="true">
         {words.map((w, wi) => (
           <Fragment key={wi}>
-            <span className="cr-word">
+            <span className={CJK.test(w) ? undefined : "cr-word"}>
               {w.split("").map((c, ci) => (
                 <span key={ci} className="cr-mask">
                   <span
                     className="cr-char"
-                    style={{ transitionDelay: `${delay + idx++ * step}ms` }}
+                    style={{
+                      transitionDelay: `${delay + (starts[wi] + ci) * step}ms`,
+                    }}
                   >
                     {c}
                   </span>

@@ -1,7 +1,8 @@
 "use client";
 
-import { DecodeText } from "./decode-text";
+import { CharReveal } from "./char-reveal";
 import { GeometricField } from "./geometric-field";
+import { LineReveal } from "./line-reveal";
 import { Reveal } from "./reveal";
 import { useLang } from "./language-provider";
 
@@ -32,7 +33,7 @@ export function Hero() {
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-24 pt-36 md:px-8">
         <Reveal>
           <p className="mb-8 font-mono text-[11px] tracking-[0.3em] text-signal/90">
-            <DecodeText text={t.hero.kicker} delay={100} stagger={14} />
+            <CharReveal text={t.hero.kicker} step={10} delay={100} />
           </p>
         </Reveal>
         <h1
@@ -42,11 +43,13 @@ export function Hero() {
               : "text-[clamp(2.3rem,6.2vw,5.2rem)]"
           }`}
         >
-          <DecodeText text={t.hero.title[0]} delay={250} />
+          <CharReveal text={t.hero.title[0]} step={24} delay={200} />
           <br />
-          <span className="bg-gradient-to-r from-accent via-[#6d8bff] to-signal bg-clip-text text-transparent">
-            <DecodeText text={t.hero.title[1]} delay={800} />
-          </span>
+          <LineReveal delay={600}>
+            <span className="bg-gradient-to-r from-accent via-[#6d8bff] to-signal bg-clip-text text-transparent">
+              {t.hero.title[1]}
+            </span>
+          </LineReveal>
         </h1>
         <Reveal delay={240}>
           <p className="mt-8 max-w-xl text-base leading-relaxed text-muted md:text-lg">

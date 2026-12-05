@@ -235,8 +235,22 @@ body {
   }
 }
 
-/* ---------- decode text ---------- */
-.dc-word {
-  display: inline-block;
-  white-space: nowrap;
+/* ---------- line reveal ---------- */
+.line-reveal {
+  display: block;
+  overflow: hidden;
+}
+.line-reveal .lr-inner {
+  display: block;
+  transform: translateY(110%);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.line-reveal.in .lr-inner {
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .line-reveal .lr-inner {
+    transform: none;
+    transition: none;
+  }
 }
