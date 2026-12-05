@@ -217,9 +217,9 @@ export const copy: Record<Lang, Copy> = {
     nav: { products: "プロダクト", capabilities: "強み", lab: "ラボ" },
     status: "大阪 — 稼働中",
     hero: {
-      kicker: "[ インディー AIネイティブ・テックラボ ]",
+      kicker: "[ AIネイティブ・テックラボ ]",
       title: [
-        "デジタルの空気感を設計し、",
+        "デジタルを設計し、",
         "自律するプロダクトを実装する。",
       ],
       body: "大規模DXのディレクション知見と、AI時代の高速な0→1開発を掛け合わせるインディー・テックラボです。",
