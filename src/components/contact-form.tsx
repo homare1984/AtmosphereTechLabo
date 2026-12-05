@@ -4,17 +4,24 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { FORM_ENDPOINT } from "@/lib/i18n";
 import { useLang } from "./language-provider";
+import { TopicSelect } from "./topic-select";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
 export function ContactForm() {
   const { t } = useLang();
   const [status, setStatus] = useState<Status>("idle");
+  const [topic, setTopic] = useState("");
+  const [topicError, setTopicError] = useState(false);
   const f = t.lab.form;
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
+    if (!topic) {
+      setTopicError(true);
+      return;
+    }
     if (!FORM_ENDPOINT) {
       setStatus("error");
       return;
@@ -28,6 +35,7 @@ export function ContactForm() {
       });
       if (res.ok) {
         setStatus("sent");
+        setTopic("");
         form.reset();
       } else {
         setStatus("error");
@@ -44,29 +52,20 @@ export function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} className="mt-10">
-      <div className="relative">
-        <select
-          name="topic"
-          required
-          defaultValue=""
-          className="h-12 w-full appearance-none truncate border border-line bg-transparent px-3.5 pr-10 font-mono text-base leading-normal tracking-[0.1em] text-ink uppercase outline-none transition-colors duration-300 focus:border-signal/60 invalid:text-faint/60 sm:text-xs"
-        >
-          <option value="" disabled className="bg-panel text-faint normal-case">
-            {f.topicPlaceholder}
-          </option>
-          {t.lab.topics.map((topic) => (
-            <option key={topic} value={topic} className="bg-panel text-ink normal-case">
-              {topic}
-            </option>
-          ))}
-        </select>
-        <span
-          aria-hidden
-          className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 font-mono text-[10px] text-faint"
-        >
-          ▼
-        </span>
-      </div>
+      <TopicSelect
+        options={t.lab.topics}
+        placeholder={f.topicPlaceholder}
+        value={topic}
+        onSelect={(v) => {
+          setTopic(v);
+          setTopicError(false);
+        }}
+      />
+      {topicError && (
+        <p className="mt-2 font-mono text-[10px] tracking-[0.15em] text-[#ff7d7d]">
+          {f.topicRequired}
+        </p>
+      )}
       <div className="mt-5 grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="cf-name" className={label}>

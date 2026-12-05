@@ -53,6 +53,7 @@ export interface Copy {
     topics: string[];
     form: {
       topicPlaceholder: string;
+      topicRequired: string;
       name: string;
       email: string;
       message: string;
@@ -195,6 +196,7 @@ export const copy: Record<Lang, Copy> = {
       ],
       form: {
         topicPlaceholder: "— SELECT TOPIC —",
+        topicRequired: "PLEASE SELECT A TOPIC",
         name: "NAME",
         email: "EMAIL",
         message: "MESSAGE",
@@ -369,6 +371,7 @@ export const copy: Record<Lang, Copy> = {
       ],
       form: {
         topicPlaceholder: "— 要件を選択 —",
+        topicRequired: "要件を選択してください",
         name: "お名前",
         email: "メールアドレス",
         message: "メッセージ",
