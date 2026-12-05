@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #050608;
+  --color-panel: #0a0d12;
+  --color-raised: #0e141d;
+  --color-ink: #e8ebf3;
+  --color-muted: #929ab0;
+  --color-faint: #5c6478;
+  --color-accent: #2b4bff;
+  --color-signal: #38bdf8;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --font-sans: var(--font-grotesk), var(--font-noto), ui-sans-serif, system-ui,
+    sans-serif;
+  --font-mono: var(--font-jbmono), ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-void);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(43, 75, 255, 0.45);
+  color: #ffffff;
+}
+
+/* ---------- scroll reveal (wireframe / mask release) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  clip-path: inset(0 0 16% 0);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform, clip-path;
+}
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+  clip-path: inset(0 0 0 0);
+}
+.reveal .reveal-x {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+}
+.reveal.revealed .reveal-x {
+  transform: scaleX(1);
+}
+.reveal .reveal-line {
+  transform: translateX(-14px);
+  opacity: 0;
+  transition:
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.revealed .reveal-line {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
+  .reveal .reveal-x,
+  .reveal .reveal-line {
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+}
+
+/* ---------- spotlight card ---------- */
+.spot-card {
+  position: relative;
+}
+.spot-card .spot-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(56, 189, 248, 0.08),
+    transparent 65%
+  );
+  transition: opacity 0.45s ease;
+}
+.spot-card .spot-border {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  padding: 1px;
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(56, 189, 248, 0.55),
+    rgba(43, 75, 255, 0.25) 40%,
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  transition: opacity 0.45s ease;
+}
+.spot-card:hover .spot-bg,
+.spot-card:hover .spot-border {
+  opacity: 1;
+}
+
+/* ---------- status dot ---------- */
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55);
+  }
+  50% {
+    opacity: 0.55;
+    box-shadow: 0 0 0 5px rgba(56, 189, 248, 0);
+  }
+}
+.status-dot {
+  animation: pulse-dot 2.6s ease-in-out infinite;
+}
+
+/* ---------- hero canvas fade ---------- */
+.field-mask {
+  -webkit-mask-image: radial-gradient(
+    ellipse 90% 80% at 60% 42%,
+    black 35%,
+    transparent 82%
+  );
+  mask-image: radial-gradient(
+    ellipse 90% 80% at 60% 42%,
+    black 35%,
+    transparent 82%
+  );
+}
+@media (max-width: 768px) {
+  .field-mask {
+    -webkit-mask-image: radial-gradient(
+      ellipse 110% 70% at 50% 40%,
+      black 25%,
+      transparent 80%
+    );
+    mask-image: radial-gradient(
+      ellipse 110% 70% at 50% 40%,
+      black 25%,
+      transparent 80%
+    );
+  }
+}
+
+/* ---------- film grain ---------- */
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
