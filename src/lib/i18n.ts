@@ -57,7 +57,7 @@ export const copy: Record<Lang, Copy> = {
       meta: [
         { label: "COORD", value: "34.6937°N / 135.5023°E" },
         { label: "STATUS", value: "ACTIVE" },
-        { label: "FOCUS", value: "SPATIAL UX × AI AGENTS" },
+        { label: "FOCUS", value: "SPATIAL UX × AX (AI AGENTS)" },
         { label: "SCROLL", value: "EXPLORE ↓" },
       ],
     },
@@ -71,8 +71,8 @@ export const copy: Record<Lang, Copy> = {
           url: "https://geocheck.tech/",
           displayUrl: "geocheck.tech",
           description:
-            "Technical SEO & Generative Engine Optimization (GEO) diagnostic platform built for web agencies and digital teams.",
-          meta: "SEO / GEO PLATFORM",
+            "Generative Engine Optimization (GEO) & WebMCP diagnostic platform built for web agencies and digital teams.",
+          meta: "GEO / WebMCP PLATFORM",
           badge: "LIVE",
           badgeTone: "live",
         },
@@ -105,7 +105,7 @@ export const copy: Record<Lang, Copy> = {
           index: "01",
           title: "Enterprise DX & Direction",
           description:
-            "1,000+ page web renewals, AI search integration, and large-scale digital architecture.",
+            "Web renewals spanning thousands of pages, AI search integration, and large-scale digital architecture.",
         },
         {
           index: "02",
@@ -155,7 +155,7 @@ export const copy: Record<Lang, Copy> = {
       meta: [
         { label: "座標", value: "34.6937°N / 135.5023°E" },
         { label: "状態", value: "稼働中" },
-        { label: "領域", value: "空間UX × AIエージェント" },
+        { label: "領域", value: "空間UX × AX（AIエージェント）" },
         { label: "", value: "スクロール ↓" },
       ],
     },
@@ -169,8 +169,8 @@ export const copy: Record<Lang, Copy> = {
           url: "https://geocheck.tech/",
           displayUrl: "geocheck.tech",
           description:
-            "Web制作会社・広告代理店向けのテクニカルSEO＆AI検索（GEO）診断プラットフォーム。",
-          meta: "SEO / GEO プラットフォーム",
+            "Web制作会社・広告代理店向けのAI検索（GEO）＆WebMCP診断プラットフォーム。",
+          meta: "GEO / WebMCP プラットフォーム",
           badge: "公開中",
           badgeTone: "live",
         },
@@ -203,7 +203,7 @@ export const copy: Record<Lang, Copy> = {
           index: "01",
           title: "エンタープライズDX・ディレクション",
           description:
-            "1,000ページ規模のWeb刷新、サイト内AI検索導入、デジタル基盤の全体設計。",
+            "数千ページ規模のWeb刷新、サイト内AI検索導入、デジタル基盤の全体設計。",
         },
         {
           index: "02",

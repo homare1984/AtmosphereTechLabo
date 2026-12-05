@@ -2,6 +2,7 @@
 
 import type { MouseEvent } from "react";
 import type { ProductItem } from "@/lib/i18n";
+import { GeometricOrnament } from "./ornament";
 import { useLang } from "./language-provider";
 import { Reveal } from "./reveal";
 import { SectionHeading } from "./section-heading";
@@ -93,8 +94,15 @@ function ProductCard({ p }: { p: ProductItem }) {
 export function Products() {
   const { t } = useLang();
   return (
-    <section id="products" className="scroll-mt-16 border-b border-line">
-      <div className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+    <section
+      id="products"
+      className="relative scroll-mt-16 overflow-hidden border-b border-line"
+    >
+      <GeometricOrnament
+        variant="poly"
+        className="pointer-events-none absolute -right-28 top-6 hidden h-[380px] w-[380px] opacity-60 lg:block"
+      />
+      <div className="relative mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
         <SectionHeading
           index="01"
           kicker={t.products.sec}

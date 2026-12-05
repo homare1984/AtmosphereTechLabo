@@ -1,5 +1,6 @@
 "use client";
 
+import { GeometricOrnament } from "./ornament";
 import { Reveal } from "./reveal";
 
 export function SectionHeading({
@@ -21,6 +22,7 @@ export function SectionHeading({
           {kicker}
         </span>
         <span aria-hidden className="reveal-x h-px flex-1 bg-line" />
+        <GeometricOrnament variant="mark" className="h-4 w-4 shrink-0" />
       </div>
       <h2 className="reveal-line max-w-3xl text-3xl font-medium tracking-[-0.02em] text-ink md:text-5xl">
         {title}

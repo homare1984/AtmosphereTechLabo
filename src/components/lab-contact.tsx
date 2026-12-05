@@ -1,5 +1,6 @@
 "use client";
 
+import { GeometricOrnament } from "./ornament";
 import { useLang } from "./language-provider";
 import { Reveal } from "./reveal";
 import { SectionHeading } from "./section-heading";
@@ -7,8 +8,12 @@ import { SectionHeading } from "./section-heading";
 export function LabContact() {
   const { t } = useLang();
   return (
-    <section id="lab" className="scroll-mt-16">
-      <div className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+    <section id="lab" className="relative scroll-mt-16 overflow-hidden">
+      <GeometricOrnament
+        variant="lens"
+        className="pointer-events-none absolute -left-24 bottom-4 hidden h-[340px] w-[340px] opacity-50 lg:block"
+      />
+      <div className="relative mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
         <SectionHeading
           index="03"
           kicker={t.lab.sec}
