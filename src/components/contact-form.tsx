@@ -38,7 +38,7 @@ export function ContactForm() {
   };
 
   const field =
-    "w-full border border-line bg-transparent px-3.5 py-3 font-mono text-xs tracking-[0.06em] text-ink placeholder:text-faint/60 outline-none transition-colors duration-300 focus:border-signal/60";
+    "w-full border border-line bg-transparent px-3.5 py-3 font-mono text-base tracking-[0.06em] text-ink placeholder:text-faint/60 outline-none transition-colors duration-300 focus:border-signal/60 sm:text-xs";
   const label =
     "mb-2 block font-mono text-[10px] tracking-[0.25em] text-faint";
 
@@ -49,7 +49,7 @@ export function ContactForm() {
           name="topic"
           required
           defaultValue=""
-          className="w-full appearance-none border border-line bg-transparent px-3.5 py-3 font-mono text-xs tracking-[0.1em] text-ink uppercase outline-none transition-colors duration-300 focus:border-signal/60 invalid:text-faint/60"
+          className="h-12 w-full appearance-none truncate border border-line bg-transparent px-3.5 pr-10 font-mono text-base leading-normal tracking-[0.1em] text-ink uppercase outline-none transition-colors duration-300 focus:border-signal/60 invalid:text-faint/60 sm:text-xs"
         >
           <option value="" disabled className="bg-panel text-faint normal-case">
             {f.topicPlaceholder}
