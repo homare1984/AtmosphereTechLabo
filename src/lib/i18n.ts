@@ -40,11 +40,9 @@ export interface Copy {
     founder: string;
     locationLabel: string;
     location: string;
-    linksLabel: string;
-    // Placeholder URLs — replace with the real destinations later.
-    links: { label: string; href: string }[];
-    formTitle: string;
+    topics: string[];
     form: {
+      topicPlaceholder: string;
       name: string;
       email: string;
       message: string;
@@ -152,13 +150,15 @@ export const copy: Record<Lang, Copy> = {
       founder: "H. SAKAUE",
       locationLabel: "LOCATION",
       location: "OSAKA, JAPAN",
-      linksLabel: "CHANNELS",
-      links: [
-        { label: "GitHub", href: "#" },
-        { label: "X", href: "#" },
+      topics: [
+        "GENERAL INQUIRY",
+        "PROJECT / WORK REQUEST",
+        "COLLABORATION",
+        "PRODUCT QUESTION",
+        "OTHER",
       ],
-      formTitle: "SEND A MESSAGE",
       form: {
+        topicPlaceholder: "— SELECT TOPIC —",
         name: "NAME",
         email: "EMAIL",
         message: "MESSAGE",
@@ -298,13 +298,15 @@ export const copy: Record<Lang, Copy> = {
       founder: "H. SAKAUE",
       locationLabel: "LOCATION",
       location: "大阪",
-      linksLabel: "チャネル",
-      links: [
-        { label: "GitHub", href: "#" },
-        { label: "X", href: "#" },
+      topics: [
+        "一般のお問い合わせ",
+        "制作・開発のご依頼",
+        "コラボレーション",
+        "プロダクトについて",
+        "その他",
       ],
-      formTitle: "メッセージを送る",
       form: {
+        topicPlaceholder: "— 要件を選択 —",
         name: "お名前",
         email: "メールアドレス",
         message: "メッセージ",

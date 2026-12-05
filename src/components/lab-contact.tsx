@@ -45,31 +45,6 @@ export function LabContact() {
             </dl>
           </Reveal>
           <Reveal delay={150}>
-            <p className="mb-3 font-mono text-[11px] tracking-[0.25em] text-faint uppercase">
-              {t.lab.linksLabel}
-            </p>
-            <div>
-              {t.lab.links.map((l) => (
-                <a
-                  key={l.label}
-                  href={l.href}
-                  className="group -mx-2 flex items-center justify-between border-t border-line px-2 py-4 transition-colors last:border-b hover:bg-white/[0.025]"
-                >
-                  <span className="font-mono text-sm tracking-[0.15em] text-ink">
-                    {l.label}
-                  </span>
-                  <span
-                    aria-hidden
-                    className="font-mono text-xs text-faint transition-all duration-300 group-hover:translate-x-1 group-hover:text-signal"
-                  >
-                    ↗
-                  </span>
-                </a>
-              ))}
-            </div>
-            <p className="mb-2 mt-12 font-mono text-[11px] tracking-[0.25em] text-faint uppercase">
-              {t.lab.formTitle}
-            </p>
             <ContactForm />
           </Reveal>
         </div>

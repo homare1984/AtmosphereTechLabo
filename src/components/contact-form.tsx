@@ -44,7 +44,30 @@ export function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} className="mt-10">
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="relative">
+        <select
+          name="topic"
+          required
+          defaultValue=""
+          className="w-full appearance-none border border-line bg-transparent px-3.5 py-3 font-mono text-xs tracking-[0.1em] text-ink uppercase outline-none transition-colors duration-300 focus:border-signal/60 invalid:text-faint/60"
+        >
+          <option value="" disabled className="bg-panel text-faint normal-case">
+            {f.topicPlaceholder}
+          </option>
+          {t.lab.topics.map((topic) => (
+            <option key={topic} value={topic} className="bg-panel text-ink normal-case">
+              {topic}
+            </option>
+          ))}
+        </select>
+        <span
+          aria-hidden
+          className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 font-mono text-[10px] text-faint"
+        >
+          ▼
+        </span>
+      </div>
+      <div className="mt-5 grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="cf-name" className={label}>
             {f.name}
