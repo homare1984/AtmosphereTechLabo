@@ -209,3 +209,34 @@ body {
   opacity: 0.035;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
 }
+
+/* ---------- per-character reveal ---------- */
+.char-reveal .cr-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.char-reveal .cr-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.char-reveal .cr-char {
+  display: inline-block;
+  transform: translateY(115%);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.char-reveal.in .cr-char {
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .char-reveal .cr-char {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- decode text ---------- */
+.dc-word {
+  display: inline-block;
+  white-space: nowrap;
+}

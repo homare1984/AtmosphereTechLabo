@@ -1,5 +1,6 @@
 "use client";
 
+import { DecodeText } from "./decode-text";
 import { GeometricField } from "./geometric-field";
 import { Reveal } from "./reveal";
 import { useLang } from "./language-provider";
@@ -31,24 +32,22 @@ export function Hero() {
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-24 pt-36 md:px-8">
         <Reveal>
           <p className="mb-8 font-mono text-[11px] tracking-[0.3em] text-signal/90">
-            {t.hero.kicker}
+            <DecodeText text={t.hero.kicker} delay={100} stagger={14} />
           </p>
         </Reveal>
-        <Reveal delay={120}>
-          <h1
-            className={`max-w-5xl font-medium leading-[1.05] tracking-[-0.03em] text-ink ${
-              lang === "ja"
-                ? "text-[clamp(1.9rem,5vw,4.3rem)]"
-                : "text-[clamp(2.3rem,6.2vw,5.2rem)]"
-            }`}
-          >
-            {t.hero.title[0]}
-            <br />
-            <span className="bg-gradient-to-r from-accent via-[#6d8bff] to-signal bg-clip-text text-transparent">
-              {t.hero.title[1]}
-            </span>
-          </h1>
-        </Reveal>
+        <h1
+          className={`max-w-5xl font-medium leading-[1.05] tracking-[-0.03em] text-ink ${
+            lang === "ja"
+              ? "text-[clamp(1.9rem,5vw,4.3rem)]"
+              : "text-[clamp(2.3rem,6.2vw,5.2rem)]"
+          }`}
+        >
+          <DecodeText text={t.hero.title[0]} delay={250} />
+          <br />
+          <span className="bg-gradient-to-r from-accent via-[#6d8bff] to-signal bg-clip-text text-transparent">
+            <DecodeText text={t.hero.title[1]} delay={800} />
+          </span>
+        </h1>
         <Reveal delay={240}>
           <p className="mt-8 max-w-xl text-base leading-relaxed text-muted md:text-lg">
             {t.hero.body}

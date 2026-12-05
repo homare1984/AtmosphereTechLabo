@@ -1,5 +1,6 @@
 "use client";
 
+import { CharReveal } from "./char-reveal";
 import { GeometricOrnament } from "./ornament";
 import { useLang } from "./language-provider";
 import { Reveal } from "./reveal";
@@ -50,7 +51,7 @@ export function Capabilities() {
                 <span aria-hidden className="h-px w-8 bg-line" />
               </div>
               <h3 className="text-lg font-medium tracking-tight text-ink md:text-xl">
-                {c.title}
+                <CharReveal text={c.title} step={18} />
               </h3>
               <p className="mt-4 text-sm leading-relaxed text-muted">
                 {c.description}

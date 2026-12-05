@@ -1,5 +1,9 @@
 export type Lang = "en" | "ja";
 
+// Set this to your form backend endpoint (e.g. Formspree / Web3Forms / your own API route).
+// While empty, submissions surface the error state instead of sending.
+export const FORM_ENDPOINT = "";
+
 export interface ProductItem {
   index: string;
   name: string;
@@ -39,8 +43,27 @@ export interface Copy {
     linksLabel: string;
     // Placeholder URLs — replace with the real destinations later.
     links: { label: string; href: string }[];
+    formTitle: string;
+    form: {
+      name: string;
+      email: string;
+      message: string;
+      consentPre: string;
+      privacyLink: string;
+      consentPost: string;
+      submit: string;
+      sending: string;
+      success: string;
+      error: string;
+    };
   };
-  footer: { copyright: string; note: string; top: string };
+  footer: { copyright: string; note: string; privacy: string; top: string };
+  privacy: {
+    title: string;
+    updated: string;
+    back: string;
+    sections: { heading: string; body: string }[];
+  };
 }
 
 export const copy: Record<Lang, Copy> = {
@@ -103,9 +126,9 @@ export const copy: Record<Lang, Copy> = {
       items: [
         {
           index: "01",
-          title: "Enterprise DX & Direction",
+          title: "DX & Direction",
           description:
-            "Web renewals spanning thousands of pages, AI search integration, and large-scale digital architecture.",
+            "Web renewals spanning thousands of pages, AI adoption, and large-scale digital architecture.",
         },
         {
           index: "02",
@@ -133,13 +156,61 @@ export const copy: Record<Lang, Copy> = {
       links: [
         { label: "GitHub", href: "#" },
         { label: "X", href: "#" },
-        { label: "Contact", href: "mailto:" },
       ],
+      formTitle: "SEND A MESSAGE",
+      form: {
+        name: "NAME",
+        email: "EMAIL",
+        message: "MESSAGE",
+        consentPre: "I agree to the ",
+        privacyLink: "Privacy Policy",
+        consentPost: "",
+        submit: "SEND ↗",
+        sending: "SENDING…",
+        success: "MESSAGE SENT — THANK YOU",
+        error: "FAILED TO SEND — PLEASE TRY AGAIN",
+      },
     },
     footer: {
       copyright: "© 2026 ATMOSPHERE TECH LABO",
       note: "DESIGNED & ENGINEERED IN-HOUSE",
+      privacy: "PRIVACY",
       top: "BACK TO TOP ↑",
+    },
+    privacy: {
+      title: "Privacy Policy",
+      updated: "LAST UPDATED — 2026.12.05",
+      back: "← BACK TO LAB",
+      sections: [
+        {
+          heading: "Information We Collect",
+          body: "When you use the contact form, we collect the name, email address, and message content you submit. No other personal information is collected automatically.",
+        },
+        {
+          heading: "Purpose of Use",
+          body: "Collected information is used solely to respond to your inquiry and to provide related information about our products and services.",
+        },
+        {
+          heading: "Third-Party Disclosure",
+          body: "We do not disclose personal information to third parties except where required by law.",
+        },
+        {
+          heading: "Cookies & Analytics",
+          body: "This site does not use cookies or third-party analytics or tracking tools.",
+        },
+        {
+          heading: "Data Retention",
+          body: "Submitted information is retained only for the period necessary to handle your inquiry and is deleted thereafter.",
+        },
+        {
+          heading: "Contact",
+          body: "For questions regarding this policy, please reach out via the contact form on the top page.",
+        },
+        {
+          heading: "Revisions",
+          body: "This policy may be revised as needed. The latest version is always posted on this page.",
+        },
+      ],
     },
   },
   ja: {
@@ -201,9 +272,9 @@ export const copy: Record<Lang, Copy> = {
       items: [
         {
           index: "01",
-          title: "エンタープライズDX・ディレクション",
+          title: "DX・ディレクション",
           description:
-            "数千ページ規模のWeb刷新、サイト内AI検索導入、デジタル基盤の全体設計。",
+            "数千ページ規模のWeb刷新、AI導入、デジタル基盤の全体設計。",
         },
         {
           index: "02",
@@ -231,13 +302,61 @@ export const copy: Record<Lang, Copy> = {
       links: [
         { label: "GitHub", href: "#" },
         { label: "X", href: "#" },
-        { label: "Contact", href: "mailto:" },
       ],
+      formTitle: "メッセージを送る",
+      form: {
+        name: "お名前",
+        email: "メールアドレス",
+        message: "メッセージ",
+        consentPre: "",
+        privacyLink: "プライバシーポリシー",
+        consentPost: "に同意する",
+        submit: "送信 ↗",
+        sending: "送信中…",
+        success: "送信しました — ありがとうございます",
+        error: "送信に失敗しました。もう一度お試しください",
+      },
     },
     footer: {
       copyright: "© 2026 ATMOSPHERE TECH LABO",
       note: "企画・設計・実装まで一貫して内製",
+      privacy: "プライバシー",
       top: "トップへ戻る ↑",
+    },
+    privacy: {
+      title: "プライバシーポリシー",
+      updated: "最終更新日 — 2026.12.05",
+      back: "← ラボへ戻る",
+      sections: [
+        {
+          heading: "収集する情報",
+          body: "お問い合わせフォームをご利用の際、ご入力いただいた氏名・メールアドレス・お問い合わせ内容を収集します。その他の個人情報を自動で収集することはありません。",
+        },
+        {
+          heading: "利用目的",
+          body: "収集した情報は、お問い合わせへの回答および関連するご案内のためのみに使用します。",
+        },
+        {
+          heading: "第三者提供",
+          body: "法令に基づく場合を除き、個人情報を第三者に提供することはありません。",
+        },
+        {
+          heading: "Cookie・アクセス解析",
+          body: "当サイトではCookieや第三者のアクセス解析・トラッキングツールは使用していません。",
+        },
+        {
+          heading: "データの保持",
+          body: "送信いただいた情報は、お問い合わせ対応に必要な期間のみ保持し、その後削除します。",
+        },
+        {
+          heading: "お問い合わせ",
+          body: "本ポリシーに関するお問い合わせは、トップページのお問い合わせフォームよりご連絡ください。",
+        },
+        {
+          heading: "改定",
+          body: "本ポリシーは必要に応じて改定することがあります。最新版は常に本ページに掲載します。",
+        },
+      ],
     },
   },
 };

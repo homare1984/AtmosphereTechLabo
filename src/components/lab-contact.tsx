@@ -1,5 +1,6 @@
 "use client";
 
+import { ContactForm } from "./contact-form";
 import { GeometricOrnament } from "./ornament";
 import { useLang } from "./language-provider";
 import { Reveal } from "./reveal";
@@ -52,7 +53,7 @@ export function LabContact() {
                 <a
                   key={l.label}
                   href={l.href}
-                  className="group -mx-2 flex items-center justify-between border-t border-line px-2 py-5 transition-colors last:border-b hover:bg-white/[0.025]"
+                  className="group -mx-2 flex items-center justify-between border-t border-line px-2 py-4 transition-colors last:border-b hover:bg-white/[0.025]"
                 >
                   <span className="font-mono text-sm tracking-[0.15em] text-ink">
                     {l.label}
@@ -66,6 +67,10 @@ export function LabContact() {
                 </a>
               ))}
             </div>
+            <p className="mb-2 mt-12 font-mono text-[11px] tracking-[0.25em] text-faint uppercase">
+              {t.lab.formTitle}
+            </p>
+            <ContactForm />
           </Reveal>
         </div>
       </div>

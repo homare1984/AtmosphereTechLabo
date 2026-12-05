@@ -2,6 +2,7 @@
 
 import type { MouseEvent } from "react";
 import type { ProductItem } from "@/lib/i18n";
+import { CharReveal } from "./char-reveal";
 import { GeometricOrnament } from "./ornament";
 import { useLang } from "./language-provider";
 import { Reveal } from "./reveal";
@@ -36,7 +37,7 @@ function CardBody({ p }: { p: ProductItem }) {
 
       <div className="mt-12">
         <h3 className="text-[1.35rem] font-medium tracking-tight text-ink">
-          {p.name}
+          <CharReveal text={p.name} step={20} />
         </h3>
         <p className="mt-1 font-mono text-xs tracking-[0.08em] text-signal/80">
           {p.displayUrl ?? "—"}
