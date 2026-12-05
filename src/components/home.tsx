@@ -5,6 +5,7 @@ import { Header } from "./header";
 import { Hero } from "./hero";
 import { Products } from "./products";
 import { Capabilities } from "./capabilities";
+import { Journal } from "./journal";
 import { LabContact } from "./lab-contact";
 import { Footer } from "./footer";
 
@@ -18,6 +19,7 @@ export function Home() {
           <Hero />
           <Products />
           <Capabilities />
+          <Journal />
           <LabContact />
         </main>
         <Footer />

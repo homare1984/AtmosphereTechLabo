@@ -22,7 +22,12 @@ export interface CapabilityItem {
 }
 
 export interface Copy {
-  nav: { products: string; capabilities: string; lab: string };
+  nav: {
+    products: string;
+    capabilities: string;
+    journal: string;
+    lab: string;
+  };
   status: string;
   hero: {
     kicker: string;
@@ -32,6 +37,11 @@ export interface Copy {
   };
   products: { sec: string; heading: string; items: ProductItem[] };
   capabilities: { sec: string; heading: string; items: CapabilityItem[] };
+  journal: {
+    sec: string;
+    heading: string;
+    posts: { title: string; date: string; href: string }[];
+  };
   lab: {
     sec: string;
     heading: string;
@@ -66,7 +76,12 @@ export interface Copy {
 
 export const copy: Record<Lang, Copy> = {
   en: {
-    nav: { products: "Products", capabilities: "Capabilities", lab: "Lab" },
+    nav: {
+      products: "Products",
+      capabilities: "Capabilities",
+      journal: "Journal",
+      lab: "Lab",
+    },
     status: "OSAKA, JP — ACTIVE",
     hero: {
       kicker: "[ INDEPENDENT AI-NATIVE TECH LAB ]",
@@ -142,8 +157,29 @@ export const copy: Record<Lang, Copy> = {
         },
       ],
     },
+    journal: {
+      sec: "SEC.03 — JOURNAL",
+      heading: "Journal",
+      posts: [
+        {
+          title: "Why we built a GEO & WebMCP diagnostic platform",
+          date: "2025.11.20",
+          href: "#",
+        },
+        {
+          title: "Automating GitHub provisioning from on-chain payments",
+          date: "2025.10.02",
+          href: "#",
+        },
+        {
+          title: "Spatial UX notes — designing atmosphere, not screens",
+          date: "2025.08.14",
+          href: "#",
+        },
+      ],
+    },
     lab: {
-      sec: "SEC.03 — CONTACT",
+      sec: "SEC.04 — CONTACT",
       heading: "Lab & Contact",
       body: "Atmosphere Tech Labo is an independent product lab founded by H. Sakaue in Osaka, Japan—exploring the intersection of spatial UX, AI agents, and autonomous software.",
       founderLabel: "FOUNDER",
@@ -214,7 +250,12 @@ export const copy: Record<Lang, Copy> = {
     },
   },
   ja: {
-    nav: { products: "プロダクト", capabilities: "強み", lab: "ラボ" },
+    nav: {
+      products: "プロダクト",
+      capabilities: "強み",
+      journal: "ジャーナル",
+      lab: "ラボ",
+    },
     status: "大阪 — 稼働中",
     hero: {
       kicker: "[ AIネイティブ・テックラボ ]",
@@ -290,8 +331,29 @@ export const copy: Record<Lang, Copy> = {
         },
       ],
     },
+    journal: {
+      sec: "SEC.03 — ジャーナル",
+      heading: "ジャーナル",
+      posts: [
+        {
+          title: "GEO・WebMCP診断プラットフォームを作った理由",
+          date: "2025.11.20",
+          href: "#",
+        },
+        {
+          title: "オンチェーン決済からGitHub招待を自動化する仕組み",
+          date: "2025.10.02",
+          href: "#",
+        },
+        {
+          title: "空間UXの設計メモ — 画面ではなく空気感をつくる",
+          date: "2025.08.14",
+          href: "#",
+        },
+      ],
+    },
     lab: {
-      sec: "SEC.03 — コンタクト",
+      sec: "SEC.04 — コンタクト",
       heading: "ラボ概要・お問い合わせ",
       body: "Atmosphere Tech Labo は、大阪を拠点とするインディー・テックラボです。大規模DXのディレクション経験とAI・自律システムの実装力を組み合わせ、プロダクトの企画から運用までを一貫して手がけています。",
       founderLabel: "FOUNDER",

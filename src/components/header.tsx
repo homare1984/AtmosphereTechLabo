@@ -9,7 +9,8 @@ export function Header() {
   const navItems = [
     { href: "#products", index: "01", label: t.nav.products },
     { href: "#capabilities", index: "02", label: t.nav.capabilities },
-    { href: "#lab", index: "03", label: t.nav.lab },
+    { href: "#journal", index: "03", label: t.nav.journal },
+    { href: "#lab", index: "04", label: t.nav.lab },
   ];
 
   return (

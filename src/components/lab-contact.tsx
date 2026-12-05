@@ -16,7 +16,7 @@ export function LabContact() {
       />
       <div className="relative mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
         <SectionHeading
-          index="03"
+          index="04"
           kicker={t.lab.sec}
           title={t.lab.heading}
         />
